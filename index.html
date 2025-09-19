@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Toàn Diện: Sỏi Đường Mật Chính</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0; /* slate-200 */
+        }
+        .sidebar-link {
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease-in-out;
+            color: #475569; /* slate-600 */
+            font-weight: 500;
+        }
+        .sidebar-link:hover {
+            background-color: #e2e8f0; /* slate-200 */
+            color: #0f172a; /* slate-900 */
+        }
+        .sidebar-link.active {
+            background-color: #0ea5e9; /* sky-500 */
+            color: white;
+            font-weight: 600;
+        }
+        .charcot-triad-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f1f5f9; /* slate-100 */
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0; /* slate-200 */
+        }
+        .accordion-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: left;
+            background-color: #f1f5f9; /* slate-100 */
+            border: 1px solid #e2e8f0; /* slate-200 */
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .accordion-button:hover {
+            background-color: #e2e8f0; /* slate-200 */
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+            background-color: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            padding: 0 1.5rem;
+        }
+        .accordion-content.open {
+            padding: 1.5rem;
+        }
+        .tokyo-grade-card {
+            border: 2px solid;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            background-color: white;
+        }
+        .tokyo-grade-1 { border-color: #22c55e; /* green-500 */ }
+        .tokyo-grade-2 { border-color: #f59e0b; /* amber-500 */ }
+        .tokyo-grade-3 { border-color: #ef4444; /* red-500 */ }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 5rem; /* 80px */
+            color: rgba(100, 116, 139, 0.1); /* slate-500 with opacity */
+            font-weight: 700; /* bold */
+            pointer-events: none;
+            z-index: 1000;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="watermark">TEAMDRCAT</div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-20">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-3xl font-bold text-sky-600">Cẩm Nang Toàn Diện: Sỏi Đường Mật Chính</h1>
+            <p class="text-slate-700 mt-2"><strong>Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật</strong></p>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row lg:space-x-8">
+
+            <!-- Sidebar Navigation -->
+            <aside class="w-full lg:w-1/4 mb-8 lg:mb-0">
+                <div class="sticky top-24">
+                    <h2 class="text-lg font-semibold mb-3 text-slate-700">Mục lục</h2>
+                    <nav id="sidebar-nav" class="space-y-1">
+                        <a href="#section-1" class="sidebar-link">1. Đại cương & Dịch tễ học</a>
+                        <a href="#section-2" class="sidebar-link">2. Giải phẫu & Sinh lý bệnh</a>
+                        <a href="#section-3" class="sidebar-link">3. Nguyên nhân & Cơ chế</a>
+                        <a href="#section-4" class="sidebar-link">4. Triệu chứng lâm sàng</a>
+                        <a href="#section-5" class="sidebar-link">5. Cận lâm sàng</a>
+                        <a href="#section-6" class="sidebar-link">6. Chẩn đoán & Phân biệt</a>
+                        <a href="#section-7" class="sidebar-link">7. Viêm đường mật cấp</a>
+                        <a href="#section-8" class="sidebar-link">8. Biến chứng</a>
+                        <a href="#section-9" class="sidebar-link">9. Điều trị</a>
+                        <a href="#section-10" class="sidebar-link">10. Theo dõi & Phòng ngừa</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="w-full lg:w-3/4">
+
+                <!-- Section 1: Đại cương & Dịch tễ học -->
+                <section id="section-1" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">1. Đại cương & Dịch tễ học</h2>
+                    <ul class="space-y-3 list-disc list-inside text-slate-700">
+                        <li><strong>Định nghĩa:</strong> Sỏi đường mật chính (Choledocholithiasis) bao gồm sỏi ở đường mật trong gan và đường mật ngoài gan (ống gan chung, ống mật chủ).</li>
+                        <li><strong>Hình thái thường gặp tại Việt Nam:</strong> Sỏi ống mật chủ đơn thuần hoặc phối hợp với sỏi trong gan, chiếm khoảng 60-80% các trường hợp.</li>
+                        <li><strong>Đặc điểm dịch tễ:</strong>
+                            <ul class="pl-6 mt-2 space-y-2 list-['-_'] list-inside">
+                                <li><strong>Tại Việt Nam:</strong> Sỏi thường gặp ở đường mật chính, hình thành chủ yếu do cơ chế nhiễm khuẩn và liên quan mật thiết đến ký sinh trùng (giun đũa).</li>
+                                <li><strong>Tại các nước Âu-Mỹ:</strong> Sỏi thường gặp ở túi mật, hình thành do rối loạn chuyển hóa (sỏi cholesterol).</li>
+                                <li><strong>Xu hướng gần đây:</strong> Tỷ lệ sỏi túi mật và sỏi cholesterol ở Việt Nam đang có xu hướng tăng, có thể do thay đổi chế độ dinh dưỡng và cải thiện trong chẩn đoán.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 2: Giải phẫu & Sinh lý bệnh -->
+                <section id="section-2" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">2. Giải phẫu & Sinh lý bệnh</h2>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Hệ thống đường mật</h3>
+                        <ul class="space-y-2 list-disc list-inside">
+                            <li>Bắt đầu từ các vi quản mật, hợp lại thành các ống hạ phân thùy, phân thùy.</li>
+                            <li>Ống gan phải và trái hợp thành ống gan chung.</li>
+                            <li>Ống gan chung nhận ống cổ túi mật và trở thành <strong>ống mật chủ (OMC)</strong>.</li>
+                            <li>OMC dài 5-7 cm, đường kính ~0.8 cm, đổ vào tá tràng qua bóng Vater.</li>
+                        </ul>
+                        <h3 class="text-lg font-semibold mt-4 mb-2">Sinh lý & Áp lực</h3>
+                        <ul class="space-y-2 list-disc list-inside">
+                            <li>Dịch mật bình thường vô khuẩn, chảy một chiều.</li>
+                            <li>Áp lực đường mật bình thường: <strong>&lt; 20 cmH₂O</strong>.</li>
+                            <li>Khi áp lực ≥ 25 cmH₂O: Nguy cơ nhiễm khuẩn máu.</li>
+                            <li>Khi áp lực ≥ 30 cmH₂O: Tế bào gan ngừng bài tiết mật.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 3: Nguyên nhân & Cơ chế -->
+                <section id="section-3" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">3. Nguyên nhân & Cơ chế hình thành sỏi (tại Việt Nam)</h2>
+                    <ol class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="font-bold text-sky-600 bg-sky-100 rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">1</span>
+                            <div>
+                                <h3 class="font-semibold">Nhiễm khuẩn & Ký sinh trùng</h3>
+                                <p class="text-slate-600">Vi khuẩn (E. Coli, Klebsiella) và ký sinh trùng (giun đũa) từ ruột đi ngược dòng lên đường mật, là yếu tố khởi phát chính.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-bold text-sky-600 bg-sky-100 rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">2</span>
+                            <div>
+                                <h3 class="font-semibold">Hoạt động của Enzyme</h3>
+                                <p class="text-slate-600">Vi khuẩn tiết ra enzyme <strong>β-glucuronidase</strong>, phân hủy Bilirubin liên hợp (tan trong nước) thành Bilirubin tự do (không tan).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-bold text-sky-600 bg-sky-100 rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">3</span>
+                            <div>
+                                <h3 class="font-semibold">Kết tủa & Tạo sỏi</h3>
+                                <p class="text-slate-600">Bilirubin tự do không tan kết hợp với Canxi tạo thành muối Canxi Bilirubinate, lắng đọng và hình thành <strong>sỏi sắc tố nâu</strong>.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="font-bold text-sky-600 bg-sky-100 rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">4</span>
+                            <div>
+                                <h3 class="font-semibold">Mầm nhân (Nidus)</h3>
+                                <p class="text-slate-600">Sỏi thường hình thành xung quanh một dị vật như xác hoặc trứng giun, mảnh vụn tế bào. Đây là cơ chế điển hình được GS. Tôn Thất Tùng mô tả.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- Section 4: Triệu chứng lâm sàng -->
+                <section id="section-4" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">4. Triệu chứng lâm sàng</h2>
+                    <h3 class="text-lg font-semibold mb-3">Tam chứng Charcot kinh điển</h3>
+                    <p class="mb-4">Đây là bộ ba triệu chứng điển hình của viêm đường mật cấp do sỏi, xuất hiện theo trình tự:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="charcot-triad-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-red-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h4 class="font-bold">1. Đau bụng</h4>
+                            <p class="text-sm text-slate-600">Cơn đau quặn gan dữ dội ở hạ sườn phải, có thể lan lên vai hoặc ra sau lưng.</p>
+                        </div>
+                        <div class="charcot-triad-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-orange-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.657 7.343A8 8 0 0117.657 18.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.343 17.657a8 8 0 011.414-1.414L6.343 12.828a4 4 0 010-5.656z"></path></svg>
+                            <h4 class="font-bold">2. Sốt</h4>
+                            <p class="text-sm text-slate-600">Xuất hiện sau đau vài giờ, thường là sốt cao, rét run, vã mồ hôi.</p>
+                        </div>
+                        <div class="charcot-triad-item">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-yellow-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h4 class="font-bold">3. Vàng da</h4>
+                            <p class="text-sm text-slate-600">Xuất hiện muộn hơn, sau đau và sốt 24-48 giờ. Vàng ở củng mạc mắt và da.</p>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold mt-6 mb-3">Các dấu hiệu khác</h3>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><strong>Toàn thân:</strong> Hội chứng nhiễm khuẩn (lưỡi bẩn, hơi thở hôi).</li>
+                        <li><strong>Thực thể:</strong> Gan to, mềm, ấn đau. Túi mật có thể to (chiếm 55-65% trường hợp, khác với sỏi ở châu Âu).</li>
+                        <li><strong>Tiền sử:</strong> Các đợt tái diễn tương tự là dấu hiệu rất có giá trị.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 5: Cận lâm sàng -->
+                <section id="section-5" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">5. Cận lâm sàng</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold">Xét nghiệm máu</h3>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li><strong>Nhiễm khuẩn:</strong> Bạch cầu tăng, CRP & Procalcitonin tăng.</li>
+                                <li><strong>Tắc mật:</strong> Bilirubin trực tiếp tăng, Phosphatase Kiềm (ALP) tăng.</li>
+                                <li><strong>Tổn thương gan:</strong> Men gan AST, ALT tăng.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Chẩn đoán hình ảnh</h3>
+                            <ul class="list-disc list-inside mt-2 space-y-2">
+                                <li><strong>Siêu âm bụng:</strong> Lựa chọn đầu tay. Thấy sỏi (hình tăng âm + bóng cản) và giãn đường mật.</li>
+                                <li><strong>MRCP (Cộng hưởng từ mật-tụy):</strong> Rất có giá trị, không xâm lấn, độ chính xác cao.</li>
+                                <li><strong>CT Scan:</strong> Hữu ích, nhưng có thể bỏ sót sỏi không cản quang.</li>
+                                <li><strong>ERCP (Nội soi mật-tụy ngược dòng):</strong> Vừa chẩn đoán vừa can thiệp điều trị.</li>
+                                <li><strong>EUS (Siêu âm nội soi):</strong> Độ nhạy rất cao với sỏi nhỏ và sỏi đoạn cuối OMC.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 6: Chẩn đoán & Phân biệt -->
+                <section id="section-6" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">6. Chẩn đoán & Chẩn đoán phân biệt</h2>
+                    <h3 class="text-lg font-semibold mb-2">Chẩn đoán xác định</h3>
+                    <p class="mb-4">Dựa trên sự kết hợp của triệu chứng lâm sàng (đặc biệt là Tam chứng Charcot) và bằng chứng sỏi, giãn đường mật trên chẩn đoán hình ảnh (siêu âm, MRCP).</p>
+                    <h3 class="text-lg font-semibold mb-2">Chẩn đoán phân biệt</h3>
+                     <ul class="space-y-2 list-disc list-inside">
+                        <li><strong>Các bệnh lý nội khoa:</strong> Viêm gan virus, tan máu, bệnh do xoắn khuẩn Leptospira.</li>
+                        <li><strong>Các bệnh lý ngoại khoa khác:</strong>
+                            <ul class="pl-6 mt-2 space-y-2 list-['-_'] list-inside">
+                                <li><strong>U vùng đầu tụy / bóng Vater:</strong> Vàng da tăng dần, không đau, sụt cân, dấu hiệu Courvoisier.</li>
+                                <li><strong>Ung thư đường mật (Cholangiocarcinoma):</strong> Vàng da sậm, sụt cân.</li>
+                                <li><strong>Hẹp đường mật lành tính sau phẫu thuật.</strong></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Section 7: Viêm đường mật cấp (UPDATED) -->
+                <section id="section-7" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">7. Viêm đường mật cấp (Theo Tokyo Guidelines 2018)</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-800 mb-3">Tiêu chuẩn chẩn đoán</h3>
+                            <div class="space-y-4">
+                                <div class="bg-slate-50 p-4 rounded-lg border">
+                                    <h4 class="font-bold">A. Viêm toàn thân</h4>
+                                    <ul class="list-disc list-inside pl-4 mt-2">
+                                        <li><strong>A1:</strong> Sốt >38°C và/hoặc rét run.</li>
+                                        <li><strong>A2:</strong> Bằng chứng xét nghiệm của đáp ứng viêm (Bạch cầu < 4.000 hoặc > 10.000/mm³, CRP ≥ 1 mg/dL).</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-lg border">
+                                    <h4 class="font-bold">B. Tắc mật</h4>
+                                    <ul class="list-disc list-inside pl-4 mt-2">
+                                        <li><strong>B1:</strong> Vàng da (Bilirubin toàn phần ≥ 2 mg/dL).</li>
+                                        <li><strong>B2:</strong> Xét nghiệm chức năng gan bất thường (ALP, GGT, AST, ALT > 1.5 lần giới hạn trên của mức bình thường).</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-lg border">
+                                    <h4 class="font-bold">C. Bằng chứng hình ảnh học</h4>
+                                    <ul class="list-disc list-inside pl-4 mt-2">
+                                        <li><strong>C1:</strong> Giãn đường mật.</li>
+                                        <li><strong>C2:</strong> Bằng chứng về nguyên nhân trên hình ảnh học (sỏi, hẹp, stent...).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-sky-50 p-4 rounded-lg border border-sky-200">
+                                <h4 class="font-bold text-sky-800">Công thức chẩn đoán:</h4>
+                                <p><strong class="text-amber-600">Chẩn đoán nghi ngờ:</strong> Có 1 tiêu chuẩn ở mục A + 1 tiêu chuẩn ở mục B hoặc C.</p>
+                                <p><strong class="text-green-600">Chẩn đoán xác định:</strong> Có 1 tiêu chuẩn ở mỗi mục A, B, và C.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-800 mb-3">Phân độ nặng</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="tokyo-grade-card tokyo-grade-3">
+                                    <h4 class="font-bold text-lg text-red-600">Độ III (Nặng)</h4>
+                                    <p class="text-sm mb-2">Viêm đường mật cấp kèm theo suy chức năng của ít nhất <strong>MỘT</strong> trong các cơ quan sau:</p>
+                                    <ul class="text-xs list-disc list-inside space-y-1">
+                                        <li><strong>Tim mạch:</strong> Tụt huyết áp cần dùng vận mạch (dopamine ≥ 5µg/kg/phút hoặc norepinephrine).</li>
+                                        <li><strong>Thần kinh:</strong> Rối loạn ý thức.</li>
+                                        <li><strong>Hô hấp:</strong> Tỷ lệ PaO₂/FiO₂ < 300.</li>
+                                        <li><strong>Thận:</strong> Thiểu niệu, Creatinine > 2.0 mg/dL.</li>
+                                        <li><strong>Gan:</strong> PT-INR > 1.5.</li>
+                                        <li><strong>Huyết học:</strong> Tiểu cầu < 100.000/mm³.</li>
+                                    </ul>
+                                </div>
+                                <div class="tokyo-grade-card tokyo-grade-2">
+                                    <h4 class="font-bold text-lg text-amber-600">Độ II (Trung bình)</h4>
+                                    <p class="text-sm mb-2">Viêm đường mật cấp không thuộc độ III, nhưng có ít nhất <strong>HAI</strong> trong các tiêu chuẩn sau:</p>
+                                    <ul class="text-xs list-disc list-inside space-y-1">
+                                        <li>Bạch cầu bất thường (>12.000 hoặc <4.000/mm³).</li>
+                                        <li>Sốt cao (≥ 39°C).</li>
+                                        <li>Tuổi ≥ 75.</li>
+                                        <li>Tăng Bilirubin máu (Bilirubin TP ≥ 5 mg/dL).</li>
+                                        <li>Giảm Albumin máu.</li>
+                                    </ul>
+                                </div>
+                                <div class="tokyo-grade-card tokyo-grade-1">
+                                    <h4 class="font-bold text-lg text-green-600">Độ I (Nhẹ)</h4>
+                                    <p class="text-sm">Viêm đường mật cấp không đáp ứng các tiêu chuẩn của Độ II (Trung bình) hoặc Độ III (Nặng).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 8: Biến chứng -->
+                <section id="section-8" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">8. Biến chứng</h2>
+                    <div id="accordion-container" class="space-y-2">
+                        <!-- Accordion Item 1 -->
+                        <div>
+                            <button class="accordion-button">
+                                <span>Biến chứng cấp tính</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <ul class="list-disc list-inside space-y-2 py-2">
+                                    <li><strong>Thấm mật phúc mạc:</strong> Dịch mật vô khuẩn thấm vào ổ bụng do tăng áp lực.</li>
+                                    <li><strong>Viêm phúc mạc mật:</strong> Vỡ đường mật, dịch mật nhiễm khuẩn tràn vào ổ bụng.</li>
+                                    <li><strong>Sốc nhiễm trùng đường mật:</strong> Nguyên nhân tử vong hàng đầu. Biểu hiện bằng Ngũ chứng Reynolds (Tam chứng Charcot + tụt huyết áp + rối loạn ý thức).</li>
+                                    <li><strong>Áp xe gan đường mật:</strong> Hình thành các ổ mủ trong gan.</li>
+                                    <li><strong>Chảy máu đường mật (Hemobilia):</strong> Sỏi ăn mòn vào mạch máu.</li>
+                                    <li><strong>Viêm tụy cấp do sỏi.</strong></li>
+                                    <li><strong>Suy thận cấp.</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Accordion Item 2 -->
+                         <div>
+                            <button class="accordion-button">
+                                <span>Biến chứng muộn</span>
+                                 <svg class="w-5 h-5 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <ul class="list-disc list-inside space-y-2 py-2">
+                                    <li><strong>Xơ gan mật thứ phát:</strong> Do tắc mật và viêm nhiễm kéo dài.</li>
+                                    <li><strong>Ung thư đường mật:</strong> Nguy cơ tăng cao ở bệnh nhân có sỏi trong gan mạn tính.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 9: Điều trị -->
+                <section id="section-9" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">9. Điều trị</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-800 mb-2">Nguyên tắc chung</h3>
+                            <ul class="list-decimal list-inside space-y-1">
+                                <li>Giải quyết nguyên nhân (lấy hết sỏi), lập lại lưu thông đường mật.</li>
+                                <li>Điều trị hỗ trợ và điều chỉnh các rối loạn chức năng.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-800 mb-2">Phương pháp điều trị</h3>
+                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="border p-4 rounded-lg bg-slate-50">
+                                    <h4 class="font-bold text-lg mb-2">Điều trị nội khoa & ít xâm lấn</h4>
+                                    <ul class="list-disc list-inside space-y-2">
+                                        <li><strong>Nội khoa:</strong> Kháng sinh, giảm đau, bù dịch, tẩy giun, thuốc lợi mật.</li>
+                                        <li><strong>ERCP (Nội soi mật-tụy ngược dòng):</strong> Lựa chọn hàng đầu để lấy sỏi OMC và dẫn lưu đường mật cấp cứu.</li>
+                                        <li><strong>PTCSL (Tán sỏi qua da):</strong> Áp dụng khi ERCP thất bại hoặc có chống chỉ định, đặc biệt hiệu quả với sỏi trong gan.</li>
+                                    </ul>
+                                </div>
+                                <div class="border p-4 rounded-lg bg-slate-50">
+                                    <h4 class="font-bold text-lg mb-2">Điều trị ngoại khoa (Phẫu thuật)</h4>
+                                     <ul class="list-disc list-inside space-y-2">
+                                        <li><strong>Mở OMC lấy sỏi:</strong> Mổ mở hoặc nội soi, có thể đặt dẫn lưu Kehr.</li>
+                                        <li><strong>Nối mật-ruột (Roux-en-Y):</strong> Giải pháp triệt để cho sỏi tái phát nhiều lần, có hẹp đường mật.</li>
+                                        <li><strong>Cắt gan:</strong> Khi sỏi khu trú ở một phần gan đã bị teo, mất chức năng.</li>
+                                    </ul>
+                                </div>
+                             </div>
+                        </div>
+                         <div>
+                            <h3 class="text-xl font-semibold text-slate-800 mb-2">Thái độ xử trí Viêm đường mật cấp (Theo Tokyo 2018)</h3>
+                             <ul class="list-disc list-inside space-y-2">
+                                <li><strong>Độ I (Nhẹ):</strong> Điều trị nội khoa. Nếu không đáp ứng → Dẫn lưu đường mật.</li>
+                                 <li><strong>Độ II (Trung bình):</strong> Điều trị nội khoa + Dẫn lưu đường mật sớm (Early drainage).</li>
+                                 <li><strong>Độ III (Nặng):</strong> Dẫn lưu đường mật cấp cứu (Urgent drainage) + Hồi sức tích cực suy tạng.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 10: Theo dõi & Phòng ngừa -->
+                <section id="section-10" class="section-card">
+                    <h2 class="text-2xl font-bold text-sky-700 mb-4">10. Theo dõi sau mổ & Giáo dục sức khỏe</h2>
+                    <h3 class="text-lg font-semibold mb-2">Chăm sóc sau mổ</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Dẫn lưu Kehr:</strong> Cần được chăm sóc vô trùng. Trước khi rút, bắt buộc phải chụp đường mật qua Kehr để đảm bảo sạch sỏi và đường mật thông suốt.</li>
+                         <li><strong>Sỏi sót:</strong> Có thể được xử lý bằng nội soi qua đường hầm Kehr sau mổ ít nhất 3-4 tuần.</li>
+                    </ul>
+                     <h3 class="text-lg font-semibold mt-4 mb-2">Phòng ngừa tái phát</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Tẩy giun định kỳ:</strong> Rất quan trọng trong bối cảnh dịch tễ Việt Nam.</li>
+                        <li><strong>Dùng thuốc lợi mật:</strong> Các thảo dược như nhân trần, atiso có thể hỗ trợ tăng lưu thông mật.</li>
+                         <li><strong>Khám định kỳ:</strong> Giúp phát hiện sớm sỏi tái phát để can thiệp kịp thời.</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Back to top button -->
+    <button id="to-top-button" title="Go to top"
+        class="hidden fixed z-50 bottom-10 right-10 p-4 border-0 w-14 h-14 rounded-full shadow-md bg-sky-500 hover:bg-sky-600 text-white text-lg font-semibold transition-opacity duration-300">
+        &uarr;
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar active state on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#sidebar-nav a');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-30% 0px -70% 0px' });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Accordion functionality
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const svg = button.querySelector('svg');
+
+                    button.classList.toggle('active');
+                    svg.classList.toggle('rotate-180');
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        content.classList.remove('open');
+                    } else {
+                        content.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // Back to top button
+            const toTopButton = document.getElementById('to-top-button');
+            window.onscroll = function () {
+                if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                    toTopButton.classList.remove('hidden');
+                } else {
+                    toTopButton.classList.add('hidden');
+                }
+            };
+            toTopButton.onclick = function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+        });
+    </script>
+</body>
+</html>
+
